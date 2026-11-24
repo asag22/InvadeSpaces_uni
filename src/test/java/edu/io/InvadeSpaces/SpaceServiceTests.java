@@ -17,6 +17,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import edu.io.InvadeSpaces.services.*;
+import edu.io.InvadeSpaces.repos.*;
+import edu.io.InvadeSpaces.entities.*;
+
 @ExtendWith(MockitoExtension.class)
 class SpaceServiceTests {
 

@@ -1,9 +1,12 @@
-package edu.io.InvadeSpaces;
+package edu.io.InvadeSpaces.services;
 
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+
+import edu.io.InvadeSpaces.repos.SpacesReposityory;
+import edu.io.InvadeSpaces.entities.Space;
 
 @Service
 public class SpaceService {

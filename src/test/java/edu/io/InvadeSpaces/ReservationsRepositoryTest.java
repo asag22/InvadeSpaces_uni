@@ -7,6 +7,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
+import edu.io.InvadeSpaces.repos.*;
+import edu.io.InvadeSpaces.entities.*;
+
+
 @DataJpaTest
 public class ReservationsRepositoryTest {
     @Autowired 

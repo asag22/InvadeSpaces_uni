@@ -1,4 +1,4 @@
-package edu.io.InvadeSpaces;
+package edu.io.InvadeSpaces.controllers;
 
 import java.util.List;
 
@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import edu.io.InvadeSpaces.services.SpaceService;
+import edu.io.InvadeSpaces.entities.Space;
 
 @RestController 
 @RequestMapping("/spaces")

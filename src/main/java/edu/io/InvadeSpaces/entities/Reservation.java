@@ -1,4 +1,4 @@
-package edu.io.InvadeSpaces;
+package edu.io.InvadeSpaces.entities;
 
 import java.time.LocalDateTime;
 

@@ -1,4 +1,4 @@
-package edu.io.InvadeSpaces;
+package edu.io.InvadeSpaces.entities;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

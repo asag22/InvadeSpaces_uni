@@ -1,10 +1,14 @@
-package edu.io.InvadeSpaces;
+package edu.io.InvadeSpaces.services;
 
 import java.util.List;
 import java.util.Optional;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
+
+import edu.io.InvadeSpaces.repos.ReservationReposityory;
+import edu.io.InvadeSpaces.repos.SpacesReposityory;
+import edu.io.InvadeSpaces.entities.Reservation;
 
 @Service
 public class ReservationService {
@@ -39,5 +43,12 @@ public class ReservationService {
         }).orElseGet(() -> {
             return reservationReposityory.save(reservation);
         });
+    }
+
+    public boolean delete(long id) {
+        return reservationReposityory.findById(id).map(reservation -> {
+            reservationReposityory.delete(reservation);
+            return true;
+        }).orElse(false);
     }
 }
