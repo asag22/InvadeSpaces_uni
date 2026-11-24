@@ -1,0 +1,24 @@
+info:
+  name: "AC-02 - missing reservation returns 404"
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: localhost:8080/reservations/999999999
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("AC-02: returns 404 for an unknown reservation ID", () => {
+            expect(res.getStatus()).to.equal(404)
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

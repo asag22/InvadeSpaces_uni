@@ -1,5 +1,5 @@
 info:
-  name: update reservation
+  name: "AC-05 - update reservation"
   type: http
   seq: 4
 
@@ -10,10 +10,22 @@ http:
     type: json
     data: |-
       {
-        "endTime": "2028-01-26T16:00:00",
-        "startTime": "2028-01-25T12:00:00"
+        "startTime": "2099-01-26T12:00:00",
+        "endTime": "2099-01-26T16:00:00"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("AC-05: updates the dates of the requested reservation", () => {
+            const reservation = res.getBody()
+            expect(res.getStatus()).to.equal(200)
+            expect(reservation.id).to.equal(Number(bru.getVar("id")))
+            expect(reservation.startTime).to.equal("2099-01-26T12:00:00")
+            expect(reservation.endTime).to.equal("2099-01-26T16:00:00")
+        })
 
 settings:
   encodeUrl: true

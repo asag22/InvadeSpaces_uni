@@ -1,0 +1,33 @@
+info:
+  name: "AC-06 - delete reservation"
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: localhost:8080/reservations/{{reservationId}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("AC-06: deletes a reservation and makes it unavailable", async () => {
+            expect(res.getStatus()).to.equal(200)
+
+            let getAfterDeleteStatus
+            await bru.sendRequest({
+                method: "GET",
+                url: bru.interpolate("http://localhost:8080/reservations/{{reservationId}}")
+            }, (error, response) => {
+                getAfterDeleteStatus = response?.status ?? error?.status
+            })
+            expect(getAfterDeleteStatus).to.equal(404)
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

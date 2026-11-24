@@ -2,6 +2,8 @@ package edu.io.InvadeSpaces.controllers;
 
 import java.util.List;
 
+import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import edu.io.InvadeSpaces.services.ReservationService;
 import edu.io.InvadeSpaces.entities.Reservation;
@@ -39,11 +42,13 @@ public class ReservationController {
     }
 
     @PostMapping("/reserve/{id}")
-    public ResponseEntity<Reservation> reserveSpace(@PathVariable Long id, @RequestBody Reservation reservation) {
+    public ResponseEntity<?> reserveSpace(@PathVariable Long id, @RequestBody Reservation reservation) {
         try {
             return ResponseEntity.ok(reservationService.Reserve(reservation, id));
-        } catch(Exception e) {
+        } catch(NotFoundException exc) {
             return ResponseEntity.notFound().build();
+        } catch (IllegalArgumentException exc) {
+            return ResponseEntity.badRequest().body(exc.getMessage());
         }
     }
     

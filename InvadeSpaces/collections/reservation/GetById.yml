@@ -8,6 +8,16 @@ http:
   url: localhost:8080/reservations/{{id}}
   auth: inherit
 
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("AC-02: returns the requested reservation", () => {
+            const reservation = res.getBody()
+            expect(res.getStatus()).to.equal(200)
+            expect(reservation.id).to.equal(Number(bru.getVar("id")))
+        })
+
 settings:
   encodeUrl: true
   timeout: 0

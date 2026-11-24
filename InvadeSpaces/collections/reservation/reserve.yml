@@ -1,5 +1,5 @@
 info:
-  name: reserve
+  name: "AC-03 - create reservation"
   type: http
   seq: 3
 
@@ -10,10 +10,31 @@ http:
     type: json
     data: |-
       {
-        "endTime": "2027-01-26T16:00:00",
-        "startTime": "2027-01-25T12:00:00"
+        "startTime": "2099-01-01T10:00:00",
+        "endTime": "2099-01-01T11:00:00"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("AC-03: creates a reservation with an ID and the requested dates", () => {
+            const reservation = res.getBody()
+            expect(res.getStatus()).to.equal(200)
+            expect(reservation.id).to.be.a("number")
+            expect(reservation.startTime).to.equal("2099-01-01T10:00:00")
+            expect(reservation.endTime).to.equal("2099-01-01T11:00:00")
+        })
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.id
+        method: jsonq
+      variable:
+        name: reservationId
+        scope: runtime
 
 settings:
   encodeUrl: true
