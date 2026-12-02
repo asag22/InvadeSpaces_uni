@@ -27,11 +27,13 @@ public class ReservationsRepositoryTest {
             1000L,
             LocalDateTime.of(2026, 12, 12, 12, 12),
             LocalDateTime.of(2026, 12, 13, 12, 12),
+            ReservationStatus.PENDING,
             space
         );
 
         var saved = reservationReposityory.save(res);
 
         Assertions.assertTrue(res.equals(saved));
+        Assertions.assertEquals(ReservationStatus.PENDING, saved.getStatus());
     }
 }
