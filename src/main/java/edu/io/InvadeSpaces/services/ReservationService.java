@@ -5,16 +5,15 @@ import java.util.Optional;
 
 import java.time.LocalDateTime;
 
-import org.jspecify.annotations.Nullable;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException.NotFound;
 import org.springframework.web.server.ResponseStatusException;
 
 import edu.io.InvadeSpaces.repos.ReservationReposityory;
 import edu.io.InvadeSpaces.repos.SpacesReposityory;
 import edu.io.InvadeSpaces.entities.Reservation;
+import edu.io.InvadeSpaces.entities.ReservationStatus;
 
 @Service
 public class ReservationService {
@@ -39,7 +38,20 @@ public class ReservationService {
         var space = spacesReposityory.findById(spaceId);
         if(space.isEmpty()) throw new NotFoundException();
         reservation.setSpace(space.get());
+        reservation.setStatus(ReservationStatus.PENDING);
         return reservationReposityory.save(reservation);
+    }
+
+    public Reservation confirm(long id) {
+        return transition(id, ReservationStatus.CONFIRMED);
+    }
+
+    public Reservation cancel(long id) {
+        return transition(id, ReservationStatus.CANCELED);
+    }
+
+    public Reservation complete(long id) {
+        return transition(id, ReservationStatus.COMPLETED);
     }
 
     public Reservation update(Long id, Reservation reservation) throws IllegalArgumentException {
@@ -51,6 +63,22 @@ public class ReservationService {
         }).orElseThrow(() -> 
             new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found")
         );
+    }
+
+    private Reservation transition(long id, ReservationStatus targetStatus) {
+        var reservation = reservationReposityory.findById(id).orElseThrow(() ->
+            new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found")
+        );
+        var currentStatus = reservation.getStatus();
+        if (currentStatus == null || !currentStatus.canTransitionTo(targetStatus)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Cannot change reservation status from " + currentStatus + " to " + targetStatus
+            );
+        }
+
+        reservation.setStatus(targetStatus);
+        return reservationReposityory.save(reservation);
     }
 
     public boolean delete(long id) {

@@ -57,6 +57,21 @@ public class ReservationController {
         return ResponseEntity.ok(reservationService.update(id, reservation));
     }
 
+    @PostMapping("/{id}/confirm")
+    public ResponseEntity<Reservation> confirm(@PathVariable long id) {
+        return ResponseEntity.ok(reservationService.confirm(id));
+    }
+
+    @PostMapping("/{id}/cancel")
+    public ResponseEntity<Reservation> cancel(@PathVariable long id) {
+        return ResponseEntity.ok(reservationService.cancel(id));
+    }
+
+    @PostMapping("/{id}/complete")
+    public ResponseEntity<Reservation> complete(@PathVariable long id) {
+        return ResponseEntity.ok(reservationService.complete(id));
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         if (reservationService.delete(id)) return ResponseEntity.ok().build();

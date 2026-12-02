@@ -18,6 +18,13 @@ runtime:
             expect(reservation.id).to.equal(Number(bru.getVar("id")))
         })
 
+        test("Reservation has status", () => {
+          const reservation = res.getBody();
+
+          expect(reservation).to.have.property("status");
+          expect(reservation.status).to.be.a("string");
+        });
+
 settings:
   encodeUrl: true
   timeout: 0
